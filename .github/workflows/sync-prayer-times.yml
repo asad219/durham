@@ -1,0 +1,31 @@
+name: Sync prayer times
+
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fetch Masjidal timings
+        run: node scripts/sync-prayer-times.mjs
+      - name: Commit updated schedule
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/prayer-times.json
+          if git diff --staged --quiet; then
+            echo "No prayer-time changes."
+            exit 0
+          fi
+          git commit -m "chore: refresh Masjidal prayer times"
+          git push

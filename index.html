@@ -1316,13 +1316,125 @@
   }
 
   const PRAYER_NAMES = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-  const PRAYER_SOURCES = [
-    'api/prayer-times.php',
-    'assets/data/prayer-times.json',
-  ];
+  const MASJID_ID = '5AvP54KX';
+  const PRAYER_WIDGET_URL = `https://timing.athanplus.com/masjid/widgets/embed?theme=1&masjid_id=${MASJID_ID}`;
+  const IS_STATIC_HOST = /github\.io$/i.test(location.hostname) || location.protocol === 'file:';
+  const PRAYER_SOURCES = IS_STATIC_HOST
+    ? ['assets/data/prayer-times.json', 'api/prayer-times.php']
+    : ['api/prayer-times.php', 'assets/data/prayer-times.json'];
   const PRAYER_MAX_DAYS = 7;
   let prayerDays = [];
   let prayerDayIndex = 0;
+
+  function normalizePrayerText(value) {
+    return String(value || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function stripTags(html) {
+    return normalizePrayerText(String(html || '').replace(/<[^>]+>/g, ' '));
+  }
+
+  function extractWidgetTable(html, index) {
+    const startMarker = `id="table_div_${index}"`;
+    const endMarker = `id="table_div_${index + 1}"`;
+    const start = html.indexOf(startMarker);
+    if (start === -1) return null;
+    const end = html.indexOf(endMarker, start);
+    return end === -1 ? html.slice(start) : html.slice(start, end);
+  }
+
+  function extractWidgetTop(html, index) {
+    const match = html.match(new RegExp(`id="top_${index}"[\\s\\S]*?<h2>([^<]+)<\\/h2>\\s*<p>([^<]+)<\\/p>`));
+    return {
+      date: match ? normalizePrayerText(match[1]) : '',
+      hijri: match ? normalizePrayerText(match[2]) : '',
+    };
+  }
+
+  function parseWidgetDay(html, index) {
+    const tableHtml = extractWidgetTable(html, index);
+    if (!tableHtml) return null;
+
+    const { date, hijri } = extractWidgetTop(html, index);
+    const timings = {};
+    const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
+    let row;
+    while ((row = rowRegex.exec(tableHtml)) !== null) {
+      const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => stripTags(m[1]));
+      if (!cells.length || /first name/i.test(cells[0])) continue;
+      const name = normalizePrayerText(cells[0]);
+      if (!name) continue;
+      if (cells.length >= 3) {
+        timings[name] = { starts: cells[1], iqamah: cells[2] || cells[1] };
+      } else if (cells.length === 2) {
+        timings[name] = { starts: cells[1], iqamah: cells[1] };
+      }
+    }
+    if (!Object.keys(timings).length) return null;
+
+    const jumuah = [];
+    const jumuahBlock = tableHtml.match(/<ul class="testing-sec">([\s\S]*?)<\/ul>/);
+    if (jumuahBlock) {
+      const itemRegex = /<li>\s*<b>([^<]+)<\/b>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/li>/g;
+      let item;
+      while ((item = itemRegex.exec(jumuahBlock[1])) !== null) {
+        jumuah.push({
+          label: stripTags(item[2]) || 'Jumuah',
+          time: normalizePrayerText(item[1]),
+        });
+      }
+    }
+
+    return { date, hijri, timings, jumuah };
+  }
+
+  function parsePrayerWidgetHtml(html) {
+    const days = [];
+    for (let index = 0; index < 7; index += 1) {
+      const day = parseWidgetDay(html, index);
+      if (!day) break;
+      days.push(day);
+    }
+    if (!days.length) return null;
+    const today = days[0];
+    return {
+      source: 'masjidal-widget',
+      masjid_id: MASJID_ID,
+      widget_url: PRAYER_WIDGET_URL,
+      date: today.date,
+      hijri: today.hijri,
+      timings: today.timings,
+      jumuah: today.jumuah,
+      days,
+      updated_at: new Date().toISOString(),
+    };
+  }
+
+  async function fetchPrayerWidgetData() {
+    const encoded = encodeURIComponent(PRAYER_WIDGET_URL);
+    const proxies = [
+      PRAYER_WIDGET_URL,
+      `https://api.allorigins.win/raw?url=${encoded}`,
+      `https://corsproxy.org/?${encoded}`,
+    ];
+
+    for (const url of proxies) {
+      try {
+        const response = await fetch(url, {
+          cache: 'no-store',
+          headers: url === PRAYER_WIDGET_URL ? { Accept: 'text/html' } : undefined,
+        });
+        if (!response.ok) continue;
+        const html = await response.text();
+        if (!html || html.includes('<?php') || !html.includes('table_div_0')) continue;
+        const data = parsePrayerWidgetHtml(html);
+        if (data?.timings) return data;
+      } catch (error) {
+        console.warn(`Prayer widget fetch failed (${url})`, error);
+      }
+    }
+    return null;
+  }
 
   function parseTimeToDate(timeStr, baseDate = new Date()) {
     const match = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
@@ -1438,22 +1550,37 @@
     if (next) next.addEventListener('click', () => showPrayerDay(prayerDayIndex + 1));
   }
 
+  function applyPrayerData(data) {
+    if (!data || data.error || !data.timings) return false;
+    const days = collectPrayerDays(data);
+    if (!days.length) return false;
+    prayerDays = days;
+    renderHeroNextPrayer(prayerDays[0]);
+    showPrayerDay(0);
+    return true;
+  }
+
   async function fetchPrayerTimes() {
     for (const source of PRAYER_SOURCES) {
       try {
         const response = await fetch(source, { cache: 'no-store' });
         if (!response.ok) continue;
-        const data = await response.json();
-        if (data.error || !data.timings) continue;
-        const days = collectPrayerDays(data);
-        if (!days.length) continue;
-        prayerDays = days;
-        renderHeroNextPrayer(prayerDays[0]);
-        showPrayerDay(0);
-        return;
+        const contentType = response.headers.get('content-type') || '';
+        const text = await response.text();
+        if (text.trimStart().startsWith('<?php')) continue;
+        if (!/json/i.test(contentType) && !text.trimStart().startsWith('{')) continue;
+        const data = JSON.parse(text);
+        if (applyPrayerData(data)) return;
       } catch (error) {
         console.warn(`Prayer source failed (${source})`, error);
       }
+    }
+
+    try {
+      const widgetData = await fetchPrayerWidgetData();
+      if (applyPrayerData(widgetData)) return;
+    } catch (error) {
+      console.warn('Prayer widget scrape failed', error);
     }
 
     document.getElementById('nextPrayer').textContent = 'See posted schedule';
