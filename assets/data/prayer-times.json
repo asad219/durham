@@ -2,19 +2,19 @@
   "source": "masjidal",
   "masjid_id": "5AvP54KX",
   "widget_url": "https://timing.athanplus.com/masjid/widgets/embed?theme=1&masjid_id=5AvP54KX",
-  "date": "Wednesday, Dec 16, 2026",
-  "hijri": "Rajab 7, 1448",
+  "date": "Friday, Dec 18, 2026",
+  "hijri": "Rajab 9, 1448",
   "timings": {
     "Fajr": {
-      "starts": "6:17 AM",
+      "starts": "6:18 AM",
       "iqamah": "6:45 AM"
     },
     "Sunrise": {
-      "starts": "7:44 AM",
-      "iqamah": "7:44 AM"
+      "starts": "7:45 AM",
+      "iqamah": "7:45 AM"
     },
     "Dhuhr": {
-      "starts": "12:12 PM",
+      "starts": "12:13 PM",
       "iqamah": "1:00 PM"
     },
     "Asr": {
@@ -22,11 +22,11 @@
       "iqamah": "3:30 PM"
     },
     "Maghrib": {
-      "starts": "4:41 PM",
-      "iqamah": "4:41 PM"
+      "starts": "4:42 PM",
+      "iqamah": "4:42 PM"
     },
     "Isha": {
-      "starts": "6:06 PM",
+      "starts": "6:07 PM",
       "iqamah": "7:00 PM"
     }
   },
@@ -45,94 +45,6 @@
     }
   ],
   "days": [
-    {
-      "date": "Wednesday, Dec 16, 2026",
-      "hijri": "Rajab 7, 1448",
-      "timings": {
-        "Fajr": {
-          "starts": "6:17 AM",
-          "iqamah": "6:45 AM"
-        },
-        "Sunrise": {
-          "starts": "7:44 AM",
-          "iqamah": "7:44 AM"
-        },
-        "Dhuhr": {
-          "starts": "12:12 PM",
-          "iqamah": "1:00 PM"
-        },
-        "Asr": {
-          "starts": "2:57 PM",
-          "iqamah": "3:30 PM"
-        },
-        "Maghrib": {
-          "starts": "4:41 PM",
-          "iqamah": "4:41 PM"
-        },
-        "Isha": {
-          "starts": "6:06 PM",
-          "iqamah": "7:00 PM"
-        }
-      },
-      "jumuah": [
-        {
-          "time": "12:30 PM",
-          "label": "Jumuah 1"
-        },
-        {
-          "time": "1:20 PM",
-          "label": "Jumuah 2"
-        },
-        {
-          "time": "2:00 PM",
-          "label": "Jumuah 3"
-        }
-      ]
-    },
-    {
-      "date": "Thursday, Dec 17, 2026",
-      "hijri": "Rajab 8, 1448",
-      "timings": {
-        "Fajr": {
-          "starts": "6:18 AM",
-          "iqamah": "6:45 AM"
-        },
-        "Sunrise": {
-          "starts": "7:45 AM",
-          "iqamah": "7:45 AM"
-        },
-        "Dhuhr": {
-          "starts": "12:12 PM",
-          "iqamah": "1:00 PM"
-        },
-        "Asr": {
-          "starts": "2:57 PM",
-          "iqamah": "3:30 PM"
-        },
-        "Maghrib": {
-          "starts": "4:41 PM",
-          "iqamah": "4:41 PM"
-        },
-        "Isha": {
-          "starts": "6:07 PM",
-          "iqamah": "7:00 PM"
-        }
-      },
-      "jumuah": [
-        {
-          "time": "12:30 PM",
-          "label": "Jumuah 1"
-        },
-        {
-          "time": "1:20 PM",
-          "label": "Jumuah 2"
-        },
-        {
-          "time": "2:00 PM",
-          "label": "Jumuah 3"
-        }
-      ]
-    },
     {
       "date": "Friday, Dec 18, 2026",
       "hijri": "Rajab 9, 1448",
@@ -296,15 +208,15 @@
       },
       "jumuah": [
         {
-          "time": "1:00 PM",
+          "time": "12:30 PM",
           "label": "Jumuah 1"
         },
         {
-          "time": "2:00 PM",
+          "time": "1:20 PM",
           "label": "Jumuah 2"
         },
         {
-          "time": "2:45 PM",
+          "time": "2:00 PM",
           "label": "Jumuah 3"
         }
       ]
@@ -340,19 +252,107 @@
       },
       "jumuah": [
         {
-          "time": "1:00 PM",
+          "time": "12:30 PM",
           "label": "Jumuah 1"
         },
         {
-          "time": "2:00 PM",
+          "time": "1:20 PM",
           "label": "Jumuah 2"
         },
         {
-          "time": "2:45 PM",
+          "time": "2:00 PM",
+          "label": "Jumuah 3"
+        }
+      ]
+    },
+    {
+      "date": "Wednesday, Dec 23, 2026",
+      "hijri": "Rajab 14, 1448",
+      "timings": {
+        "Fajr": {
+          "starts": "6:21 AM",
+          "iqamah": "6:45 AM"
+        },
+        "Sunrise": {
+          "starts": "7:48 AM",
+          "iqamah": "7:48 AM"
+        },
+        "Dhuhr": {
+          "starts": "12:15 PM",
+          "iqamah": "1:00 PM"
+        },
+        "Asr": {
+          "starts": "3:00 PM",
+          "iqamah": "3:30 PM"
+        },
+        "Maghrib": {
+          "starts": "4:44 PM",
+          "iqamah": "4:44 PM"
+        },
+        "Isha": {
+          "starts": "6:09 PM",
+          "iqamah": "7:00 PM"
+        }
+      },
+      "jumuah": [
+        {
+          "time": "12:30 PM",
+          "label": "Jumuah 1"
+        },
+        {
+          "time": "1:20 PM",
+          "label": "Jumuah 2"
+        },
+        {
+          "time": "2:00 PM",
+          "label": "Jumuah 3"
+        }
+      ]
+    },
+    {
+      "date": "Thursday, Dec 24, 2026",
+      "hijri": "Rajab 15, 1448",
+      "timings": {
+        "Fajr": {
+          "starts": "6:21 AM",
+          "iqamah": "6:45 AM"
+        },
+        "Sunrise": {
+          "starts": "7:49 AM",
+          "iqamah": "7:49 AM"
+        },
+        "Dhuhr": {
+          "starts": "12:16 PM",
+          "iqamah": "1:00 PM"
+        },
+        "Asr": {
+          "starts": "3:00 PM",
+          "iqamah": "3:30 PM"
+        },
+        "Maghrib": {
+          "starts": "4:45 PM",
+          "iqamah": "4:45 PM"
+        },
+        "Isha": {
+          "starts": "6:10 PM",
+          "iqamah": "7:00 PM"
+        }
+      },
+      "jumuah": [
+        {
+          "time": "12:30 PM",
+          "label": "Jumuah 1"
+        },
+        {
+          "time": "1:20 PM",
+          "label": "Jumuah 2"
+        },
+        {
+          "time": "2:00 PM",
           "label": "Jumuah 3"
         }
       ]
     }
   ],
-  "updated_at": "2026-12-17T05:20:09.068Z"
+  "updated_at": "2026-12-18T05:19:36.970Z"
 }
