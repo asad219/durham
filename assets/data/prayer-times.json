@@ -2,11 +2,11 @@
   "source": "masjidal",
   "masjid_id": "5AvP54KX",
   "widget_url": "https://timing.athanplus.com/masjid/widgets/embed?theme=1&masjid_id=5AvP54KX",
-  "date": "Thursday, Dec 31, 2026",
-  "hijri": "Rajab 22, 1448",
+  "date": "Friday, Jan 1, 2027",
+  "hijri": "Rajab 23, 1448",
   "timings": {
     "Fajr": {
-      "starts": "6:23 AM",
+      "starts": "6:24 AM",
       "iqamah": "6:45 AM"
     },
     "Sunrise": {
@@ -18,15 +18,15 @@
       "iqamah": "1:00 PM"
     },
     "Asr": {
-      "starts": "3:05 PM",
+      "starts": "3:06 PM",
       "iqamah": "3:30 PM"
     },
     "Maghrib": {
-      "starts": "4:50 PM",
-      "iqamah": "4:50 PM"
+      "starts": "4:51 PM",
+      "iqamah": "4:51 PM"
     },
     "Isha": {
-      "starts": "6:15 PM",
+      "starts": "6:16 PM",
       "iqamah": "7:00 PM"
     }
   },
@@ -45,50 +45,6 @@
     }
   ],
   "days": [
-    {
-      "date": "Thursday, Dec 31, 2026",
-      "hijri": "Rajab 22, 1448",
-      "timings": {
-        "Fajr": {
-          "starts": "6:23 AM",
-          "iqamah": "6:45 AM"
-        },
-        "Sunrise": {
-          "starts": "7:50 AM",
-          "iqamah": "7:50 AM"
-        },
-        "Dhuhr": {
-          "starts": "12:19 PM",
-          "iqamah": "1:00 PM"
-        },
-        "Asr": {
-          "starts": "3:05 PM",
-          "iqamah": "3:30 PM"
-        },
-        "Maghrib": {
-          "starts": "4:50 PM",
-          "iqamah": "4:50 PM"
-        },
-        "Isha": {
-          "starts": "6:15 PM",
-          "iqamah": "7:00 PM"
-        }
-      },
-      "jumuah": [
-        {
-          "time": "12:30 PM",
-          "label": "Jumuah 1"
-        },
-        {
-          "time": "1:20 PM",
-          "label": "Jumuah 2"
-        },
-        {
-          "time": "2:15 PM",
-          "label": "Jumuah 3"
-        }
-      ]
-    },
     {
       "date": "Friday, Jan 1, 2027",
       "hijri": "Rajab 23, 1448",
@@ -352,7 +308,51 @@
           "label": "Jumuah 3"
         }
       ]
+    },
+    {
+      "date": "Thursday, Jan 7, 2027",
+      "hijri": "Rajab 29, 1448",
+      "timings": {
+        "Fajr": {
+          "starts": "6:24 AM",
+          "iqamah": "6:45 AM"
+        },
+        "Sunrise": {
+          "starts": "7:50 AM",
+          "iqamah": "7:50 AM"
+        },
+        "Dhuhr": {
+          "starts": "12:22 PM",
+          "iqamah": "1:00 PM"
+        },
+        "Asr": {
+          "starts": "3:12 PM",
+          "iqamah": "3:30 PM"
+        },
+        "Maghrib": {
+          "starts": "4:57 PM",
+          "iqamah": "4:57 PM"
+        },
+        "Isha": {
+          "starts": "6:21 PM",
+          "iqamah": "7:00 PM"
+        }
+      },
+      "jumuah": [
+        {
+          "time": "12:30 PM",
+          "label": "Jumuah 1"
+        },
+        {
+          "time": "1:20 PM",
+          "label": "Jumuah 2"
+        },
+        {
+          "time": "2:15 PM",
+          "label": "Jumuah 3"
+        }
+      ]
     }
   ],
-  "updated_at": "2027-01-01T05:21:56.451Z"
+  "updated_at": "2027-01-02T05:19:50.621Z"
 }
